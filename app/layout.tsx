@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Script from 'next/script'
-import { SITE_NAME, SITE_URL } from '@/lib/seo'
+import { SITE_BRAND, SITE_NAME, SITE_URL } from '@/lib/seo'
 import { heebo } from '@/lib/fonts'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
@@ -11,6 +11,7 @@ import './globals.css'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  applicationName: SITE_BRAND,
   title: {
     default: 'מזון ייעוץ מס – יועצי מס מוסמכים בחיפה',
     template: '%s | מזון ייעוץ מס',

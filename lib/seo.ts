@@ -1,8 +1,11 @@
 import type { Metadata } from 'next'
 import { contactInfo } from '@/data/contact'
 
-export const SITE_URL = 'https://mta-website-six.vercel.app'
+export const SITE_URL = 'https://www.mta.co.il'
+export const SITE_HOST = 'www.mta.co.il'
 export const SITE_NAME = 'מזון ייעוץ מס – יועצי מס מוסמכים'
+/** Short brand name Google shows above results (via WebSite JSON-LD). */
+export const SITE_BRAND = 'מזון ייעוץ מס'
 
 interface PageSeoConfig {
   title: string
@@ -45,6 +48,17 @@ export function generatePageMetadata({
     alternates: {
       canonical: url,
     },
+  }
+}
+
+export function buildWebSiteJsonLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE_BRAND,
+    alternateName: ['מזון יועצי מס', 'MTA', 'mta.co.il'],
+    url: `${SITE_URL}/`,
+    inLanguage: 'he',
   }
 }
 

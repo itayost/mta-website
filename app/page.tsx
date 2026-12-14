@@ -5,7 +5,7 @@ import { MidPageCta } from '@/components/sections/MidPageCta'
 import { MiniAbout } from '@/components/sections/MiniAbout'
 import { CtaBanner } from '@/components/sections/CtaBanner'
 import { RoundedTransition, RoundedTransitionUp } from '@/components/ui/RoundedTransition'
-import { buildLocalBusinessJsonLd, generatePageMetadata } from '@/lib/seo'
+import { buildLocalBusinessJsonLd, buildWebSiteJsonLd, generatePageMetadata } from '@/lib/seo'
 
 export const metadata = generatePageMetadata({
   title: 'מזון ייעוץ מס – יועצי מס מוסמכים בחיפה',
@@ -17,12 +17,17 @@ export const metadata = generatePageMetadata({
 
 export default function HomePage() {
   const jsonLd = buildLocalBusinessJsonLd()
+  const webSiteJsonLd = buildWebSiteJsonLd()
 
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(webSiteJsonLd) }}
       />
 
       <Hero />
