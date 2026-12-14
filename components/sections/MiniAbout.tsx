@@ -27,7 +27,7 @@ export function MiniAbout() {
               </h2>
               <div className="space-y-4 mb-8">
                 <p className="text-lg font-light leading-relaxed text-text-muted">
-                  עם מעל 57 שנות פעילות, מזון ייעוץ מס הוא הרבה יותר ממשרד ייעוץ מס.
+                  עם מעל 60 שנות פעילות, מזון ייעוץ מס הוא הרבה יותר ממשרד ייעוץ מס.
                 </p>
                 <p className="text-lg font-light leading-relaxed text-text-muted">
                   בהובלת מר שמואל (סמי) מזון, נשיא ארצי של לשכות יועצי המס לשעבר, ומר יוסף מזון, חבר הנהלה מחוז הצפון לשכת יועצי המס – אנחנו מביאים את הסטנדרט המקצועי הגבוה ביותר בישראל ישירות לעסק שלך.

@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { ArrowRight, CheckCircle2 } from 'lucide-react'
 import { services } from '@/data/services'
-import { generatePageMetadata } from '@/lib/seo'
+import { buildBreadcrumbJsonLd, buildServiceJsonLd, generatePageMetadata } from '@/lib/seo'
 import { PageHero } from '@/components/sections/PageHero'
 import { Container } from '@/components/ui/Container'
 import { MidPageCta } from '@/components/sections/MidPageCta'
@@ -33,8 +33,28 @@ export default async function ServicePage({ params }: Props) {
   const service = services.find((s) => s.id === slug)
   if (!service) notFound()
 
+  const path = `/services/${service.id}`
+  const serviceJsonLd = buildServiceJsonLd({
+    name: service.title,
+    description: service.description,
+    path,
+  })
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: 'דף הבית', path: '/' },
+    { name: 'שירותים', path: '/services' },
+    { name: service.title, path },
+  ])
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <PageHero title={service.title} subtitle={service.description} />
 
       <section className="pb-16 sm:pb-24">
