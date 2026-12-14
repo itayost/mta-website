@@ -11,6 +11,8 @@ export const blogPosts: BlogPost[] = [
     author: 'סמי מזון',
     tags: ['עדכוני חקיקה 2026', 'מע"מ', 'תרומות', 'מס יסף', 'הימורים והגרלות', 'מזומן', 'עסק זעיר'],
     readTime: 6,
+    image:
+      'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1200&h=630&fit=crop',
     content: `
 <p><strong>דצמבר 2026</strong></p>
 
