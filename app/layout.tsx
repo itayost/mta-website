@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Script from 'next/script'
-import { SITE_NAME, SITE_URL } from '@/lib/seo'
+import { SITE_BRAND, SITE_NAME, SITE_URL } from '@/lib/seo'
 import { heebo } from '@/lib/fonts'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
@@ -11,12 +11,13 @@ import './globals.css'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  applicationName: SITE_BRAND,
   title: {
     default: 'מזון ייעוץ מס – יועצי מס מוסמכים בחיפה',
     template: '%s | מזון ייעוץ מס',
   },
   description:
-    'משרד יועצי מס מוסמכים ותיק בחיפה. מעל 50 שנות ניסיון בהנהלת חשבונות, ייעוץ מס, ייעוץ פרישה ושירותים נוספים לעצמאים, שכירים וחברות.',
+    'משרד יועצי מס מוסמכים ותיק בחיפה. מעל 60 שנות ניסיון בהנהלת חשבונות, ייעוץ מס, ייעוץ פרישה ושירותים נוספים לעצמאים, שכירים וחברות.',
   keywords: [
     'יועץ מס מוסמך בחיפה',
     'יועץ מס בחיפה',
