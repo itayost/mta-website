@@ -8,6 +8,7 @@ import { TrustBar } from '@/components/sections/TrustBar'
 import { BlogCard } from '@/components/sections/BlogCard'
 import { BlogCta } from '@/components/sections/BlogCta'
 import { Badge } from '@/components/ui/Badge'
+import { LogoMotif } from '@/components/ui/LogoMotif'
 import { AnimateOnScroll, StaggerChildren, StaggerItem } from '@/components/ui/motion'
 import { blogPosts } from '@/data/blog'
 import { generatePageMetadata } from '@/lib/seo'
@@ -43,7 +44,7 @@ export default function BlogPage() {
                   <article className="rounded-2xl bg-bg-card overflow-hidden transition-all duration-300">
                     <div className="grid grid-cols-1 lg:grid-cols-2">
                       {/* Image column */}
-                      {featuredPost.image && (
+                      {featuredPost.image ? (
                         <div className="relative aspect-video lg:aspect-auto lg:min-h-full">
                           <Image
                             src={featuredPost.image}
@@ -54,6 +55,10 @@ export default function BlogPage() {
                             priority
                           />
                           <div className="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-l from-bg-card/40 via-transparent to-transparent" />
+                        </div>
+                      ) : (
+                        <div className="relative hidden lg:flex items-center justify-center bg-bg-surface">
+                          <LogoMotif opacity={1} className="w-48 h-auto" />
                         </div>
                       )}
                       {/* Text column */}
